@@ -102,6 +102,8 @@ enemyDict = {
 d20player = random.randint(1,20)
 d20enemy = random.randint(1,20)
 d20 = random.randint(1,20)
+damage_remember = 0
+
 print("Rolling.")
 print()
 time.sleep(1)
@@ -120,15 +122,19 @@ while partyDict["Astarion"]["Init"] >= enemyDict["Goblin"]["Init"]:
     roll_player_att = partyDict["Astarion"]["AtkMod"] + d20
     d20 = random.randint(1, 20)
     if roll_player_att >= enemyDict["Goblin"]["AC"]:
-        print("Rolling.")
+        while enemyDict["Goblin"]["HP"] > 0:
+            print("Rolling.")
+            print()
+            time.sleep(1)
+            damage20 = random.randint(1, 20)
+            print("Attack landed!", damage20, "Damage dealt!")
+            print()
+            time.sleep(1)
+            enemy_hp = enemyDict["Goblin"]["HP"] - damage20
+            print(enemy_hp)
+            if d20 == 20:
+                print("You hit for", 40, "Damage!")
+                enemy_hp -= damage20 * 2
+    elif roll_player_att == 1:
+        print("Miss!")
         print()
-        time.sleep(1)
-        damage20 = random.randint(1, 20)
-        print("Attack landed!", damage20, "Damage dealt!")
-        print()
-        time.sleep(1)
-        enemy_new_hp = enemyDict["Goblin"]["HP"] - damage20
-        print(enemy_new_hp)
-        if d20 == 20:
-            print("You hit for", 40, "Damage!")
-            enemy_hp = enemyDict["Goblin"]["HP"] - d20 * 2
