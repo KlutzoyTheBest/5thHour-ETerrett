@@ -189,3 +189,4 @@ while party_turn:
                             print("Astarion's HP:", partyDict["Astarion"]["HP"])
                             if partyDict["Astarion"]["HP"] <= 0:
                                 print("You have fallen.")
+                                break
