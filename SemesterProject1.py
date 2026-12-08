@@ -182,11 +182,10 @@ while party_turn:
                         print()
                     elif enemyDict["Goblin"]["AtkMod"] >= partyDict["Astarion"]["AC"]:
                         enemyDict["Goblin"]["AtkMod"] -= d20
-                        while enemyDict["Goblin"]["HP"] > 0 and partyDict["Astarion"]["HP"] > 0:
-                            if d20 == 20:
-                                print("Goblin hit for", 40, "Damage!")
-                                print()
-                                partyDict["Astarion"]["HP"] -= enemyDict["Goblin"]["Damage"] * 2
-                                print("Astarion's HP:", partyDict["Astarion"]["HP"])
-                                if partyDict["Astarion"]["HP"] <= 0:
-                                    print("You have fallen.")
+                        if d20 == 20:
+                            print("Goblin hit for", 40, "Damage!")
+                            print()
+                            partyDict["Astarion"]["HP"] -= enemyDict["Goblin"]["Damage"] * 2
+                            print("Astarion's HP:", partyDict["Astarion"]["HP"])
+                            if partyDict["Astarion"]["HP"] <= 0:
+                                print("You have fallen.")
