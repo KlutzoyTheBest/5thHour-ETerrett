@@ -142,6 +142,7 @@ while party_turn:
                 print("Goblin's HP:", enemyDict["Goblin"]["HP"])
                 if enemyDict["Goblin"]["HP"] <= 0:
                     print("Goblin felled! You win!")
+                    party_turn = False
                     break
                 else:
                     print("Goblin attacks now.")
@@ -160,6 +161,7 @@ while party_turn:
                                 print("Astarion's HP:", partyDict["Astarion"]["HP"])
                                 if partyDict["Astarion"]["HP"] <= 0:
                                     print("You have fallen.")
+                                    party_turn = False
                                     break
             else:
                 print()
@@ -171,10 +173,10 @@ while party_turn:
                 print("Goblin's HP:", enemyDict["Goblin"]["HP"])
                 if enemyDict["Goblin"]["HP"] <= 0:
                     print("Goblin felled! You win!")
+                    party_turn = False
                     break
                 else:
                     print("Goblin attacks now.")
-                    enemy_turn = True
                     d20 = random.randint(1, 20)
                     enemyDict["Goblin"]["AtkMod"] += d20
                     if enemyDict["Goblin"]["AtkMod"] == 1:
@@ -189,4 +191,100 @@ while party_turn:
                             print("Astarion's HP:", partyDict["Astarion"]["HP"])
                             if partyDict["Astarion"]["HP"] <= 0:
                                 print("You have fallen.")
+                                party_turn = False
                                 break
+                        else:
+                            print()
+                            time.sleep(1)
+                            print("Attack landed!", enemyDict["Goblin"]["Damage"], "Damage dealt!")
+                            print()
+                            time.sleep(1)
+                            enemyDict["Goblin"]["HP"] -= enemyDict["Goblin"]["Damage"]
+                            print("Astarion's HP:", partyDict["Astarion"]["HP"])
+                            if partyDict["Astarion"]["HP"] <= 0:
+                                print("You have fallen.")
+                                party_turn = False
+else:
+    while enemy_turn:
+        print("Goblin attacks!")
+        time.sleep(1)
+        d20 = random.randint(1, 20)
+        enemyDict["Goblin"]["AtkMod"] += d20
+        if enemyDict["Goblin"]["AtkMod"] == 1:
+            print("Goblin missed!")
+            print()
+        elif enemyDict["Goblin"]["AtkMod"] >= partyDict["Astarion"]["AC"]:
+            enemyDict["Goblin"]["AtkMod"] -= d20
+            while enemyDict["Goblin"]["HP"] > 0 and partyDict["Astarion"]["HP"] > 0:
+                if d20 == 20:
+                    print("Goblin hit for", 40, "Damage!")
+                    print()
+                    partyDict["Astarion"]["HP"] -= enemyDict["Goblin"]["Damage"] * 2
+                    print("Astarion's HP:", partyDict["Astarion"]["HP"])
+                    if partyDict["Astarion"]["HP"] <= 0:
+                        print("You have fallen.")
+                        enemy_turn = False
+                        break
+                    else:
+                        print("Astarion is attacking!")
+                        time.sleep(1)
+                        d20 = random.randint(1, 20)
+                        partyDict["Astarion"]["AtkMod"] += d20
+                        if partyDict["Astarion"]["AtkMod"] == 1:
+                            print("You missed!")
+                            print()
+                        elif partyDict["Astarion"]["AtkMod"] >= enemyDict["Goblin"]["AC"]:
+                            partyDict["Astarion"]["AtkMod"] -= d20
+                            while enemyDict["Goblin"]["HP"] > 0 and partyDict["Astarion"]["HP"] > 0:
+                                if d20 == 20:
+                                    print("You hit for", 40, "Damage!")
+                                    print()
+                                    enemyDict["Goblin"]["HP"] -= partyDict["Astarion"]["Damage"] * 2
+                                    print("Goblin's HP:", enemyDict["Goblin"]["HP"])
+                                    if enemyDict["Goblin"]["HP"] <= 0:
+                                        print("Goblin felled! You win!")
+                                        enemy_turn = False
+                                        break
+                else:
+                    print()
+                    time.sleep(1)
+                    print("Attack landed!", enemyDict["Goblin"]["Damage"], "Damage dealt!")
+                    print()
+                    time.sleep(1)
+                    partyDict["Astarion"]["HP"] -= enemyDict["Goblin"]["Damage"]
+                    print("Astarion's HP:", partyDict["Astarion"]["HP"])
+                    if partyDict["Astarion"]["HP"] <= 0:
+                        print("You have fallen.")
+                        enemy_turn = False
+                    else:
+                        print("Astarion is attacking!")
+                        time.sleep(1)
+                        d20 = random.randint(1, 20)
+                        partyDict["Astarion"]["AtkMod"] += d20
+                        if partyDict["Astarion"]["AtkMod"] == 1:
+                            print("You missed!")
+                            print()
+                        elif partyDict["Astarion"]["AtkMod"] >= enemyDict["Goblin"]["AC"]:
+                            partyDict["Astarion"]["AtkMod"] -= d20
+                            while enemyDict["Goblin"]["HP"] > 0 and partyDict["Astarion"]["HP"] > 0:
+                                if d20 == 20:
+                                    print("You hit for", 40, "Damage!")
+                                    print()
+                                    enemyDict["Goblin"]["HP"] -= partyDict["Astarion"]["Damage"] * 2
+                                    print("Goblin's HP:", enemyDict["Goblin"]["HP"])
+                                    if enemyDict["Goblin"]["HP"] <= 0:
+                                        print("Goblin felled! You win!")
+                                        enemy_turn = False
+                                        break
+                                else:
+                                    print()
+                                    time.sleep(1)
+                                    print("Attack landed!", partyDict["Astarion"]["Damage"], "Damage dealt!")
+                                    print()
+                                    time.sleep(1)
+                                    enemyDict["Goblin"]["HP"] -= partyDict["Astarion"]["Damage"]
+                                    print("Goblin's HP:", enemyDict["Goblin"]["HP"])
+                                    if enemyDict["Goblin"]["HP"] <= 0:
+                                        print("Goblin felled! You win!")
+                                        enemy_turn = False
+                                        break
